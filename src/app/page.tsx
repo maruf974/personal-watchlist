@@ -105,7 +105,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
   const filtered = !!(q || sp.platform || sp.by || sp.tag || sp.fav);
 
   return (
-    <main className="mx-auto max-w-5xl px-5 py-8">
+    <main className="px-5 py-8 sm:px-8">
       <AutoRefresh active={busy} />
 
       <form method="get" className="flex gap-2">
@@ -188,7 +188,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
         <ul className="mt-3 divide-y divide-line border-y border-line">
           {rows.map((r) => (
             <li key={r.id}>
-              <Link href={`/v/${r.id}`} className="flex gap-4 py-4 hover:bg-surface/70 sm:gap-5">
+              <Link href={`/v/${r.id}`} className="flex gap-4 py-4 hover:bg-accent-soft/50 sm:gap-5">
                 <div className="relative h-[72px] w-32 shrink-0 overflow-hidden rounded-[3px] bg-line sm:h-[94px] sm:w-[168px]">
                   {r.has_thumb ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -203,7 +203,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<SP>
                   ) : null}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-serif text-lg leading-snug sm:text-xl">
+                  <h2 className="font-display text-lg font-semibold leading-snug text-accent sm:text-xl">
                     {r.favorite && <span className="mr-1.5 text-amber" aria-label="Favorite">★</span>}
                     {r.title ?? "Fetching details…"}
                   </h2>

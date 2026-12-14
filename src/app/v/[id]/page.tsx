@@ -21,7 +21,7 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
   const busy = IN_PROGRESS.includes(v.status);
 
   return (
-    <main className="mx-auto max-w-5xl px-5 py-8">
+    <main className="px-5 py-8 sm:px-8">
       <AutoRefresh active={busy} />
       <Link href="/" className="text-sm text-accent underline-offset-2 hover:underline">
         Back to library
@@ -29,7 +29,7 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
 
       <div className="mt-5 grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article>
-          <h1 className="font-serif text-3xl leading-tight tracking-tight sm:text-4xl">{v.title ?? "Fetching details…"}</h1>
+          <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight text-accent sm:text-4xl">{v.title ?? "Fetching details…"}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
             <span>{PLATFORM_LABEL[v.platform]}</span>
             {v.author && <span>{v.author}</span>}
@@ -83,7 +83,7 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
 
               {r.key_points.length > 0 && (
                 <section className="mt-10">
-                  <h2 className="font-sans text-sm font-semibold text-muted">Key points</h2>
+                  <h2 className="label-yellow">Key points</h2>
                   <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-accent">
                     {r.key_points.map((p, i) => <li key={i}>{p}</li>)}
                   </ul>
@@ -92,7 +92,7 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
 
               {r.detailed_notes.length > 0 && (
                 <section className="mt-10 space-y-7">
-                  <h2 className="font-sans text-sm font-semibold text-muted">Detailed notes</h2>
+                  <h2 className="label-yellow">Detailed notes</h2>
                   {r.detailed_notes.map((n, i) => (
                     <div key={i}>
                       {n.heading && <h3 className="text-xl font-semibold leading-snug">{n.heading}</h3>}
@@ -104,7 +104,7 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
 
               {r.takeaways.length > 0 && (
                 <section className="mt-10 rounded-md bg-accent-soft px-6 py-5">
-                  <h2 className="font-sans text-sm font-semibold text-accent">Worth remembering</h2>
+                  <h2 className="label-brown text-base">Worth remembering</h2>
                   <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-accent">
                     {r.takeaways.map((p, i) => <li key={i}>{p}</li>)}
                   </ul>
@@ -113,7 +113,7 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
 
               {r.action_items.length > 0 && (
                 <section className="mt-10">
-                  <h2 className="font-sans text-sm font-semibold text-muted">Things to try</h2>
+                  <h2 className="label-yellow">Things to try</h2>
                   <ul className="mt-3 space-y-2">
                     {r.action_items.map((p, i) => (
                       <li key={i} className="flex gap-3">
@@ -127,7 +127,7 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
 
               {r.quotes.length > 0 && (
                 <section className="mt-10 space-y-4">
-                  <h2 className="font-sans text-sm font-semibold text-muted">Lines from the video</h2>
+                  <h2 className="label-yellow">Lines from the video</h2>
                   {r.quotes.map((p, i) => (
                     <blockquote key={i} className="border-l-2 border-amber pl-4 italic">{p}</blockquote>
                   ))}
