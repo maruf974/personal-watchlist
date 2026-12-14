@@ -1,0 +1,34 @@
+name: transcribe
+
+on:
+  repository_dispatch:
+    types: [transcribe]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Video id from the database"
+        required: true
+      url:
+        description: "Video URL"
+        required: true
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install --upgrade yt-dlp requests
+      - name: Download audio and transcribe
+        run: python worker/transcribe.py
+        env:
+          VIDEO_ID: ${{ github.event.client_payload.id || inputs.id }}
+          VIDEO_URL: ${{ github.event.client_payload.url || inputs.url }}
+          APP_URL: ${{ secrets.APP_URL }}
+          WORKER_SECRET: ${{ secrets.WORKER_SECRET }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          COOKIES_TXT: ${{ secrets.COOKIES_TXT }}
